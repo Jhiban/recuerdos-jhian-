@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Bonita</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #000000, #000000);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+
+    .gallery {
+      position: relative;
+      width: 80%;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+      z-index: 2;
+    }
+
+    .gallery img {
+      position: absolute;
+      width: 280px;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: scale(0.8) rotateY(90deg);
+      animation: show 51s infinite;
+      transition: transform 1s ease, opacity 1s ease;
+    }
+
+    @keyframes show {
+      0% { opacity: 0; transform: scale(0.8) rotateY(90deg); }
+      5% { opacity: 1; transform: scale(1) rotateY(0deg); }
+      20% { opacity: 1; transform: scale(1) rotateY(0deg); }
+      25% { opacity: 0; transform: scale(0.8) rotateY(-90deg); }
+      100% { opacity: 0; }
+    }
+
+    .gallery img:nth-child(1) { animation-delay: 0s; }
+    .gallery img:nth-child(2) { animation-delay: 5s; }
+    .gallery img:nth-child(3) { animation-delay: 10s; }
+    .gallery img:nth-child(4) { animation-delay: 15s; }
+    .gallery img:nth-child(5) { animation-delay: 20s; }
+    .gallery img:nth-child(6) { animation-delay: 25s; }
+    .gallery img:nth-child(7) { animation-delay: 30s; }
+    .gallery img:nth-child(8) { animation-delay: 35s; }
+    .gallery img:nth-child(9) { animation-delay: 40s; }
+    .gallery img:nth-child(10){ animation-delay: 45s; }
+    .gallery img:nth-child(11){ animation-delay: 50s; }
+    .gallery img:nth-child(12){ animation-delay: 55s; }
+    .gallery img:nth-child(13){ animation-delay: 60s; }
+    .gallery img:nth-child(14){ animation-delay: 65s; }
+    .gallery img:nth-child(15){ animation-delay: 70s; }
+    .gallery img:nth-child(16){ animation-delay: 75s; }
+    .gallery img:nth-child(17){ animation-delay: 80s; }
+
+    /* Botón música */
+    .music-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #ffffff;
+      color: #ee9ca7;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .music-btn:hover {
+      background: #ffdde1;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* ❤️ corazones flotantes */
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      cursor: pointer;
+      user-select: none;
+      pointer-events: auto;
+      transition: transform 0.2s;
+    }
+
+    .explosion {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0;
+      animation: boom 1s forwards;
+    }
+
+    @keyframes boom {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    .message {
+      position: absolute;
+      font-size: 18px;
+      font-weight: bold;
+      opacity: 0;
+      animation: floatUp 2s forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-50px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 Mi vida es estar a tu lado 💖</h1>
+
+  <div class="gallery" id="gallery">
+    <img src="imagen/andrea1.jpg" alt="">
+    <img src="imagen/andrea2.jpg" alt="">
+    <img src="imagen/andrea3.jpg" alt="">
+    <img src="imagen/andrea4.jpg" alt="">
+    <img src="imagen/andrea5.jpg" alt="">
+    <img src="imagen/andrea6.jpg" alt="">
+    <img src="imagen/andrea7.jpg" alt="">
+    <img src="imagen/andrea8.jpg" alt="">
+    <img src="imagen/andrea9.jpg" alt="">
+    <img src="imagen/andrea10.jpg" alt="">
+    <img src="imagen/andrea11.jpg" alt="">
+    <img src="imagen/andrea12.jpg" alt="">
+    <img src="imagen/andrea13.jpg" alt="">
+    <img src="imagen/andrea14.jpg" alt="">
+    <img src="imagen/andrea15.jpg" alt="">
+    <img src="imagen/andrea16.jpg" alt="">
+    <img src="imagen/andrea17.jpg" alt="">
+  </div>
+
+  <!-- 🎶 Música -->
+  <audio id="bg-music" loop>
+    <source src="music/Compartir.mp3" type="audio/mpeg">
+    Tu navegador no soporta el audio.
+  </audio>
+  <button class="music-btn" onclick="toggleMusic()">🎶 Reproducir Música</button>
+
+  <script>
+  const music = document.getElementById("bg-music");
+  const btn = document.querySelector(".music-btn");
+  let playing = false;
+
+  function toggleMusic() {
+    if (playing) {
+      music.pause();
+      btn.textContent = "🎶 Reproducir Música";
+    } else {
+      music.play();
+      btn.textContent = "⏸️ Pausar Música";
+    }
+    playing = !playing;
+  }
+
+  // 💖 corazones flotando
+  const gallery = document.getElementById("gallery");
+  const galleryRect = gallery.getBoundingClientRect();
+  const messages = ["Te amo 💖", "Te quiero ❤️", "Te extraño 💕"];
+  const hearts = [];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    // colores random
+    const colors = ["❤️","💕","💗","💓","💞","💘","💖","❤‍🩹"];
+    heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(heart);
+
+    const speedX = (Math.random() - 0.5) * 6;
+    const speedY = (Math.random() - 0.5) * 6;
+
+    hearts.push({el: heart, x: parseFloat(heart.style.left), y: parseFloat(heart.style.top), speedX, speedY});
+  }
+
+  // 💥 explosión de corazones en todas direcciones
+  function explodeHeart(heart) {
+    const rect = heart.getBoundingClientRect();
+
+    for (let i = 0; i < 12; i++) {
+      const mini = document.createElement("div");
+      mini.className = "explosion";
+      mini.innerHTML = "💖";
+      mini.style.position = "absolute";
+      mini.style.left = rect.left + "px";
+      mini.style.top = rect.top + "px";
+      mini.style.fontSize = "16px";
+      document.body.appendChild(mini);
+
+      // dirección de cada mini corazón
+      const angle = (Math.PI * 2 / 12) * i;
+      const speed = 3 + Math.random() * 4;
+      let dx = Math.cos(angle) * speed;
+      let dy = Math.sin(angle) * speed;
+
+      let x = rect.left;
+      let y = rect.top;
+
+      function moveMini() {
+        x += dx;
+        y += dy;
+        mini.style.left = x + "px";
+        mini.style.top = y + "px";
+      }
+
+      const interval = setInterval(moveMini, 30);
+      setTimeout(() => {
+        clearInterval(interval);
+        mini.remove();
+      }, 1000);
+    }
+
+    // 💬 mensaje al explotar
+    const msg = document.createElement("div");
+    msg.className = "message";
+    msg.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+    msg.style.left = rect.left + "px";
+    msg.style.top = rect.top + "px";
+    msg.style.color = ["#ff4b5c", "#ff6fa5", "#ffd6e0", "#fff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 2000);
+
+    heart.remove(); // elimina el corazón grande
+  }
+
+  function animateHearts() {
+    const galleryBounds = gallery.getBoundingClientRect();
+
+    hearts.forEach((h, index) => {
+      h.x += h.speedX;
+      h.y += h.speedY;
+
+      // 💥 solo explotan cuando chocan con la FOTO
+      if (
+        h.x > galleryBounds.left && h.x < galleryBounds.right &&
+        h.y > galleryBounds.top && h.y < galleryBounds.bottom
+      ) {
+        explodeHeart(h.el);
+        hearts.splice(index, 1); // eliminar del array
+        return;
+      }
+
+      // rebote en los bordes de la pantalla
+      if (h.x < 0 || h.x > window.innerWidth - 20) h.speedX *= 3;
+      if (h.y < 0 || h.y > window.innerHeight - 20) h.speedY *= 3;
+
+      h.el.style.left = h.x + "px";
+      h.el.style.top = h.y + "px";
+    });
+
+    requestAnimationFrame(animateHearts);
+  }
+
+  // ⚡ muchos corazones seguidos
+  setInterval(() => {
+    for (let i = 0; i < 3; i++) {
+      createHeart();
+    }
+  }, 200);
+  animateHearts();
+</script>
+
+
+</body>
+</html>
+
+
+
